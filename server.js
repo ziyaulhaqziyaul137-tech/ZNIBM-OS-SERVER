@@ -54,8 +54,7 @@ function broadcastState() {
 app.get('/export-csv', (req, res) => {
   let csv = 'Time,TV ID,Name,Amount,UPI ID,Account Detail,Serial No,Customer ID\n';
   db.payments.forEach(p => {
-    csv += "${p.time}","${p.tvId}","${p.name}","${p.amount}","${p.upiId}","${p.accountDetail}","${p.serialNo}","${p.customerId}"\n;
-  });
+csv += "${p.time}","${p.tvId}","${p.name}","${p.amount}","${p.upiId}","${p.accountDetail}","${p.serialNo}","${p.customerId}"\n;
   res.setHeader('Content-Type', 'text/csv');
   res.setHeader('Content-Disposition', 'attachment; filename="znibm_payments.csv"');
   res.send(csv);
