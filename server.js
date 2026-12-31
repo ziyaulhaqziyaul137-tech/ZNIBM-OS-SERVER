@@ -32,7 +32,7 @@ if (fs.existsSync(DATA_FILE)) {
   try {
     const loaded = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
     Object.assign(db, loaded);
-    if (!db.config) db.config = { targetTotalTvs: };
+    if (!db.config) db.config = { targetTotalTvs:0};
     if (!db.devices) db.devices = {};
     if (!db.payments) db.payments = [];
     if (!db.logs) db.logs = [];
