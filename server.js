@@ -126,7 +126,7 @@ app.post('/upload', (req, res) => {
     fs.writeFileSync(filePath, Buffer.from(base64Data, 'base64'));
     const host = req.get('host');
     const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'https';
-    const fileUrl = ${protocol}://${host}/uploads/${safeName};
+    const fileUrl = protocol + '://' + host + '/uploads/' + safeName;
 
     if (tvId) {
       const action = 'open_url:' + fileUrl;
