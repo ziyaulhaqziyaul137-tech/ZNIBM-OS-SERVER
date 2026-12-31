@@ -25,14 +25,14 @@ let db = {
   devices: {},
   logs: [],
   payments: [],
-  config: { targetTotalTvs: 5000 }
+  config: { targetTotalTvs: 0 }
 };
 
 if (fs.existsSync(DATA_FILE)) {
   try {
     const loaded = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
     Object.assign(db, loaded);
-    if (!db.config) db.config = { targetTotalTvs: 5000 };
+    if (!db.config) db.config = { targetTotalTvs: };
     if (!db.devices) db.devices = {};
     if (!db.payments) db.payments = [];
     if (!db.logs) db.logs = [];
@@ -79,7 +79,7 @@ function broadcastState() {
     displayOnline,
     verticalTotal,
     displayTotal,
-    target: db.config.targetTotalTvs || 5000,
+    target: devices.length,
     payments: db.payments
   });
 }
