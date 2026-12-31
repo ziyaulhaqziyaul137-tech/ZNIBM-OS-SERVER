@@ -185,7 +185,7 @@ const DASHBOARD_HTML = `<!DOCTYPE html>
 <h1>ZNIBM OS - Master Control Dashboard</h1>
 
 <div class="grid">
-  <div class="card"><div>Target Total TVs</div><div class="stat gold" id="targetTvs">5000</div></div>
+  <div class="card"><div>Target Total TVs</div><div class="stat gold" id="targetTvs">0</div></div>
   <div class="card"><div>Total Active (Online)</div><div class="stat" id="onlineTvs">0</div></div>
   <div class="card"><div>Vertical Signage (90°/270°)</div><div class="stat gold" id="verticalTvs">0</div></div>
   <div class="card"><div>Digital Display / Android TV</div><div class="stat blue" id="displayTvs">0</div></div>
@@ -412,7 +412,7 @@ function filterTvs() {
 socket.on('state_update', function(s) {
   allDevices = s.devices || [];
   allPayments = s.payments || [];
-  document.getElementById('targetTvs').textContent = s.target || 5000;
+  document.getElementById('targetTvs').textContent = s.target || 0;
   document.getElementById('onlineTvs').textContent = s.online || 0;
   document.getElementById('offlineTvs').textContent = s.offline || 0;
   document.getElementById('verticalTvs').textContent = (s.verticalOnline || 0) + ' / ' + (s.verticalTotal || 0);
